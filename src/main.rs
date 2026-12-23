@@ -350,7 +350,7 @@ const WS_URL: &str = "wss://client.pushover.net/push";
 async fn display_message(state: &AppState<'_>, message: &POMessage) -> Result<()> {
     let title = message.title.clone().unwrap_or("<blank>".to_string());
     if message.priority < 0 {
-        println!("{}: {}", &title, message.message);
+        println!("{}: {}", title, message.message);
         return Ok(());
     }
 
